@@ -1,12 +1,17 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import dotenv from "dotenv";
 
-dotenv.config({ path: "../.env" });
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-console.log("GEMINI_API_KEY from env:", process.env.GEMINI_API_KEY);
+let genAI;
+
+const initializeAI = () => {
+  if (!genAI) {
+    genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+  }
+  return genAI;
+};
+
 export const analyzeWithAI = async (text) => {
 
-  const model = genAI.getGenerativeModel({
+  const model = initializeAI().getGenerativeModel({
     model: "gemini-2.5-flash",
   });
 

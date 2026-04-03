@@ -1,12 +1,21 @@
-import express from "express";
 import dotenv from "dotenv";
-import routes from "./routes/route.js";
+dotenv.config();
 
-dotenv.config({path:"../.env"});
+import express from "express";
+import routes from "./routes/route.js";
+import job from "./config/cron.js";
+
+
 
 const app = express();
 
 app.use(express.json({ limit: "10mb" }));
+
+if (process.env.NODE_ENV === "production") job.start();
+
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
 
 app.use("/api", routes);
 const PORT = process.env.PORT || 3000;

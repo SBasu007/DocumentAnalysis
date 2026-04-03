@@ -12,8 +12,10 @@
   "description": "",
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
+    "cron": "^4.4.0",
     "dotenv": "^17.4.0",
     "express": "^5.2.1",
+    "https": "^1.0.0",
     "mammoth": "^1.12.0",
     "pdf-parse": "^2.4.5",
     "pdf-parse-new": "^2.0.0",
