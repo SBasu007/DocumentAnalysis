@@ -56,8 +56,8 @@ This is an intelligent document processing system that automatically extracts, a
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/soumyadeep-basu/guvihcl-document-analysis.git
-cd guvihcl-document-analysis
+git clone https://github.com/SBasu007/DocumentAnalysis.git
+cd DocumentAnalysis
 ```
 
 ### Step 2: Install Dependencies
