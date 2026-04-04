@@ -8,10 +8,9 @@ This is an intelligent document processing system that automatically extracts, a
 
 **Text Extraction Pipeline:**
 1. **Multi-format Support**: Handles PDF, DOCX, and image formats seamlessly
-2. **Intelligent Fallback Mechanism**: 
-   - Primary extraction via native format parsers (pdf-parse, mammoth)
-   - Fallback OCR using Google Cloud Vision API for scanned/image documents
-   - Tesseract.js as secondary OCR for images
+2. **Text Extraction Methods**: 
+   - Native format parsers (pdf-parse for PDFs, mammoth for DOCX)
+   - Tesseract.js OCR for image-based documents
 3. **Text Cleaning**: Removes noise, normalizes whitespace, and preserves structure
 4. **AI-Powered Analysis**: Google Gemini 2.5 Flash model for intelligent processing
 
@@ -21,8 +20,8 @@ This is an intelligent document processing system that automatically extracts, a
 - **Post-Processing Filters**: Validates dates (calendar format) and monetary amounts (currency symbols/percentages)
 - **Sentiment Classification**: Analyzes overall document tone (Positive/Neutral/Negative)
 
-**Key Innovation:**
-- Hybrid extraction approach ensures high accuracy for both native and scanned documents
+**Key Features:**
+- Multi-format document support (PDF, DOCX, Images)
 - Automatic quality validation with minimum content thresholds
 - API key-based authentication for secure access
 - Cron job monitoring for system health
@@ -36,10 +35,9 @@ This is an intelligent document processing system that automatically extracts, a
 - **Express.js** 5.2.1 - REST API framework
 
 ### Document Processing
-- **pdf-parse** 2.4.5 - PDF text extraction
+- **pdf-parse-new** 2.0.0 - PDF text extraction
 - **mammoth** 1.12.0 - DOCX text extraction
 - **tesseract.js** 7.0.0 - Client-side OCR for images
-- **@google-cloud/vision** - Google Cloud Vision API for advanced OCR
 
 ### AI/ML Models
 - **Google Generative AI** (@google/generative-ai) - Gemini 2.5 Flash for summarization, entity extraction, and sentiment analysis
@@ -49,18 +47,11 @@ This is an intelligent document processing system that automatically extracts, a
 - **cron** 4.4.0 - Scheduled tasks for health monitoring
 - **express-middleware** - Custom authentication middleware
 
-### Additional Dependencies
-- **pdf-parse-new** 2.0.0 - Alternative PDF parsing
-- **pdf-poppler** - PDF to image conversion support
-
----
-
 ## Setup Instructions
 
 ### Prerequisites
 - Node.js 18+ 
 - npm or yarn package manager
-- Google Cloud Vision API credentials (optional, for scanned documents)
 - Gemini API key (required)
 
 ### Step 1: Clone the Repository
@@ -88,14 +79,10 @@ GEMINI_API_KEY=your_gemini_api_key_here
 
 # API URLs (for cron health checks)
 API_URL=https://your-deployed-url.com/api/health
-
-# Google Cloud Vision (optional, for enhanced OCR)
-GOOGLE_APPLICATION_CREDENTIALS_JSON={"type":"service_account","project_id":"...","..."}
 ```
 
-**How to get API Keys:**
+**How to get the API Key:**
 - **Gemini API Key**: Get from [Google AI Studio](https://aistudio.google.com/app/apikey)
-- **Google Cloud Vision**: Create service account in [Google Cloud Console](https://console.cloud.google.com/)
 
 ### Step 4: Run the Application
 ```bash
@@ -222,8 +209,7 @@ guvihcl-document-analysis/
 │   ├── services/
 │   │   ├── aiService.js          # Gemini AI integration
 │   │   ├── extractService.js     # Multi-format text extraction
-│   │   ├── processService.js     # Document processing pipeline
-│   │   └── googleVisionService.js # Vision API fallback
+│   │   └── processService.js     # Document processing pipeline
 │   ├── utils/
 │   │   └── cleanText.js          # Text normalization
 │   └── eng.traineddata           # Tesseract language data
@@ -237,7 +223,7 @@ guvihcl-document-analysis/
 ### 1. **Text Extraction**
 - **PDF Files**: Uses `pdf-parse` to extract text while preserving layout
 - **DOCX Files**: Uses `mammoth` for accurate document structure parsing
-- **Images**: Applies Tesseract.js OCR with Google Vision API fallback for complex scans(Not implemented on free tier)
+- **Images**: Applies Tesseract.js OCR for optical character recognition
 
 ### 2. **Entity Extraction**
 - Extracts 4 key entity types:
@@ -348,9 +334,9 @@ print(response.json())
 | Issue | Solution |
 |-------|----------|
 | API Key returns `undefined` | Ensure `dotenv.config()` runs before service imports. Check `.env` file exists at project root. |
-| Vision API returns empty text | Verify `GOOGLE_APPLICATION_CREDENTIALS_JSON` is valid JSON in `.env`. Ensure credentials have Vision API enabled. |
 | Cron job not running | Set `NODE_ENV=production` in environment variables. Check Render isn't in sleep mode (upgrade to paid plan). |
-| PDF text extraction fails | Document may be scanned/image-based. Fallback OCR will be used automatically. |
+| Image/PDF text extraction fails | Document may be complex or low quality. Tesseract OCR will attempt to extract text. |
+| Gemini API errors | Verify `GEMINI_API_KEY` is valid and has sufficient quota in Google AI Studio. |
 
 ---
 
@@ -395,6 +381,5 @@ print(response.json())
 ## Acknowledgments
 
 - Google Generative AI (Gemini) for advanced NLP capabilities
-- Google Cloud Vision API for OCR excellence
 - Tesseract.js for open-source OCR support
 - Render for cloud hosting infrastructure

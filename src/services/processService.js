@@ -1,7 +1,6 @@
 import { extractText } from "./extractService.js";
 import { cleanText } from "../utils/cleanText.js";
 import { analyzeWithAI } from "./aiService.js";
-import { extractTextWithVision } from "./googleVisionService.js";
 
 
 export const processDocument = async (type, base64) => {
