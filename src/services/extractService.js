@@ -22,6 +22,7 @@ export const extractText = async (type, buffer) => {
   if (type === "image") {
     const { data } = await Tesseract.recognize(buffer, "eng");
     return data.text;
+    
   }
 
   throw new Error("Unsupported file type");

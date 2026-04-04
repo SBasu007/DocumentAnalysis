@@ -1,24 +1,22 @@
 import { extractText } from "./extractService.js";
 import { cleanText } from "../utils/cleanText.js";
 import { analyzeWithAI } from "./aiService.js";
-import Tesseract from "tesseract.js";
+import { extractTextWithVision } from "./googleVisionService.js";
+
 
 export const processDocument = async (type, base64) => {
 
   const buffer = Buffer.from(base64, "base64");
 
   let text = await extractText(type, buffer);
-
-  // Edge Case: If PDF extraction yields very little text, OCR as fallback is used. 
-  if (type === "pdf" && (!text || text.trim().length < 20)) {
-    console.log("Using OCR fallback");
-    const { data } = await Tesseract.recognize(buffer, "eng");
-    text = data.text;
-  }
-
+  
   // Edge case: If text is empty or too short
   if (!text || text.trim().length < 20) {
-    throw new Error("Text extraction failed");
+      return {
+    summary: "Unable to extract text from file",
+    entities: { names: [], dates: [], organizations: [], amounts: [] },
+    sentiment: "Neutral"
+  };
   }
 
   text = cleanText(text);
