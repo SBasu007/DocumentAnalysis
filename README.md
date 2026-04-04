@@ -74,7 +74,7 @@ PORT=3000
 NODE_ENV=production
 
 # API Keys
-API_KEY=track2_soumyadeep_basu
+API_KEY=api_key_provided_in_submission
 GEMINI_API_KEY=your_gemini_api_key_here
 
 # API URLs (for cron health checks)
@@ -97,7 +97,7 @@ node src/index.js
 ### Step 5: Verify Installation
 ```bash
 curl -X GET http://localhost:3000/api/health \
-  -H "x-api-key: track2_soumyadeep_basu"
+  -H "x-api-key: <insert_api_key>"
 ```
 
 Expected response:
@@ -114,7 +114,7 @@ Expected response:
 ### Authentication
 All requests require the API key in the header:
 ```
-x-api-key: track2_soumyadeep_basu
+x-api-key: <insert_api_key>
 ```
 
 ### Endpoint: Document Analysis
@@ -124,7 +124,7 @@ x-api-key: track2_soumyadeep_basu
 **Request Headers**:
 ```
 Content-Type: application/json
-x-api-key: track2_soumyadeep_basu
+x-api-key: <insert_api_key>
 ```
 
 **Request Body**:
@@ -147,7 +147,7 @@ x-api-key: track2_soumyadeep_basu
 ```bash
 curl -X POST https://your-deployed-url.com/api/document-analyze \
   -H "Content-Type: application/json" \
-  -H "x-api-key: track2_soumyadeep_basu" \
+  -H "x-api-key: <insert_api_key>" \
   -d '{
     "fileName": "invoice.pdf",
     "fileType": "pdf",
@@ -321,7 +321,7 @@ response = requests.post(
         "fileType": "pdf",
         "fileBase64": file_base64
     },
-    headers={"x-api-key": "track2_soumyadeep_basu"}
+    headers={"x-api-key": "<insert_api_key>"}
 )
 
 print(response.json())
