@@ -29,7 +29,7 @@ export const processDocument = async (type, base64) => {
 
   //Post Processing: Filter out invalid amounts (allow currency symbols or %)
   aiResult.entities.amounts = aiResult.entities.amounts.filter(a =>
-    /₹|\$|%/.test(a)
+    /₹|\$|%|INR|USD|Rs/i.test(a)
   );
 
 

@@ -39,7 +39,7 @@ ENTITY RULES:
 - Do NOT include vague durations like "5+ years", "past few years"
 - Amounts must be monetary values or percentages only (e.g., "$1000", "₹5000", "30%")
 - Do NOT include phone numbers or IDs in amounts
-- Extract only explicitly mentioned entities
+- Extract ALL possible entities, do not miss any
 
 TEXT:
 ${text.slice(0, 5000)}
