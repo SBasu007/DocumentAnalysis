@@ -2,7 +2,7 @@ import { processDocument } from "../services/processService.js";
 
 export const analyzeDocument = async (req, res) => {
   try {
-    const { fileName, fileType, fileBase64 } = req.body;
+    const { fileName, fileType, fileBase64, file} = req.body;
 
     if (!fileName || !fileType || !fileBase64) {
       return res.status(400).json({
